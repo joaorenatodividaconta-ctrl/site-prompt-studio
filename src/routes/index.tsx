@@ -56,7 +56,7 @@ function Index() {
 
         <section>
           <h2 className="mb-4 font-display text-2xl text-primary">Categorias</h2>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
             {CATEGORIES.map((c) => (
               <Link key={c.slug} to="/categoria/$cat" params={{ cat: c.slug }} className="rounded-lg border border-border bg-card p-4 text-center transition-colors hover:border-primary">
                 <p className="font-display text-lg text-foreground">{c.name}</p>

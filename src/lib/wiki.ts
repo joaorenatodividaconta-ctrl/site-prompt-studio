@@ -6,7 +6,8 @@ export const CATEGORIES = [
   { slug: "personagens", name: "Personagens", blurb: "Chefes, NPCs e lendas" },
   { slug: "locais", name: "Locais", blurb: "Ilhas e mares" },
   { slug: "itens", name: "Itens", blurb: "Espadas, armas e acessórios" },
-  { slug: "faccoes", name: "Facções", blurb: "Piratas, Marinha e mais" },
+  { slug: "faccoes", name: "Facções", blurb: "Piratas, Marinha e raças" },
+  { slug: "mecanicas", name: "Mecânicas", blurb: "Haki, raids, níveis e mais" },
 ] as const;
 
 export function categoryBySlug(slug: string) {
