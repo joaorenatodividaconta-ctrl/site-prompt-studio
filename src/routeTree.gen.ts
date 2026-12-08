@@ -10,33 +10,141 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as BuscaRouteImport } from './routes/busca'
+import { Route as EntrarRouteImport } from './routes/entrar'
+import { Route as ModeracaoRouteImport } from './routes/moderacao'
+import { Route as NovoRouteImport } from './routes/novo'
+import { Route as ArtigoSlugRouteImport } from './routes/artigo/$slug'
+import { Route as CategoriaCatRouteImport } from './routes/categoria/$cat'
+import { Route as EditarSlugRouteImport } from './routes/editar/$slug'
+import { Route as HistoricoSlugRouteImport } from './routes/historico/$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BuscaRoute = BuscaRouteImport.update({
+  id: '/busca',
+  path: '/busca',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EntrarRoute = EntrarRouteImport.update({
+  id: '/entrar',
+  path: '/entrar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ModeracaoRoute = ModeracaoRouteImport.update({
+  id: '/moderacao',
+  path: '/moderacao',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NovoRoute = NovoRouteImport.update({
+  id: '/novo',
+  path: '/novo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArtigoSlugRoute = ArtigoSlugRouteImport.update({
+  id: '/artigo/$slug',
+  path: '/artigo/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CategoriaCatRoute = CategoriaCatRouteImport.update({
+  id: '/categoria/$cat',
+  path: '/categoria/$cat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EditarSlugRoute = EditarSlugRouteImport.update({
+  id: '/editar/$slug',
+  path: '/editar/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HistoricoSlugRoute = HistoricoSlugRouteImport.update({
+  id: '/historico/$slug',
+  path: '/historico/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/busca': typeof BuscaRoute
+  '/entrar': typeof EntrarRoute
+  '/moderacao': typeof ModeracaoRoute
+  '/novo': typeof NovoRoute
+  '/artigo/$slug': typeof ArtigoSlugRoute
+  '/categoria/$cat': typeof CategoriaCatRoute
+  '/editar/$slug': typeof EditarSlugRoute
+  '/historico/$slug': typeof HistoricoSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/busca': typeof BuscaRoute
+  '/entrar': typeof EntrarRoute
+  '/moderacao': typeof ModeracaoRoute
+  '/novo': typeof NovoRoute
+  '/artigo/$slug': typeof ArtigoSlugRoute
+  '/categoria/$cat': typeof CategoriaCatRoute
+  '/editar/$slug': typeof EditarSlugRoute
+  '/historico/$slug': typeof HistoricoSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/busca': typeof BuscaRoute
+  '/entrar': typeof EntrarRoute
+  '/moderacao': typeof ModeracaoRoute
+  '/novo': typeof NovoRoute
+  '/artigo/$slug': typeof ArtigoSlugRoute
+  '/categoria/$cat': typeof CategoriaCatRoute
+  '/editar/$slug': typeof EditarSlugRoute
+  '/historico/$slug': typeof HistoricoSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/busca'
+    | '/entrar'
+    | '/moderacao'
+    | '/novo'
+    | '/artigo/$slug'
+    | '/categoria/$cat'
+    | '/editar/$slug'
+    | '/historico/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/busca'
+    | '/entrar'
+    | '/moderacao'
+    | '/novo'
+    | '/artigo/$slug'
+    | '/categoria/$cat'
+    | '/editar/$slug'
+    | '/historico/$slug'
+  id:
+    | '__root__'
+    | '/'
+    | '/busca'
+    | '/entrar'
+    | '/moderacao'
+    | '/novo'
+    | '/artigo/$slug'
+    | '/categoria/$cat'
+    | '/editar/$slug'
+    | '/historico/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BuscaRoute: typeof BuscaRoute
+  EntrarRoute: typeof EntrarRoute
+  ModeracaoRoute: typeof ModeracaoRoute
+  NovoRoute: typeof NovoRoute
+  ArtigoSlugRoute: typeof ArtigoSlugRoute
+  CategoriaCatRoute: typeof CategoriaCatRoute
+  EditarSlugRoute: typeof EditarSlugRoute
+  HistoricoSlugRoute: typeof HistoricoSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +156,75 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/busca': {
+      id: '/busca'
+      path: '/busca'
+      fullPath: '/busca'
+      preLoaderRoute: typeof BuscaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/entrar': {
+      id: '/entrar'
+      path: '/entrar'
+      fullPath: '/entrar'
+      preLoaderRoute: typeof EntrarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/moderacao': {
+      id: '/moderacao'
+      path: '/moderacao'
+      fullPath: '/moderacao'
+      preLoaderRoute: typeof ModeracaoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/novo': {
+      id: '/novo'
+      path: '/novo'
+      fullPath: '/novo'
+      preLoaderRoute: typeof NovoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/artigo/$slug': {
+      id: '/artigo/$slug'
+      path: '/artigo/$slug'
+      fullPath: '/artigo/$slug'
+      preLoaderRoute: typeof ArtigoSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/categoria/$cat': {
+      id: '/categoria/$cat'
+      path: '/categoria/$cat'
+      fullPath: '/categoria/$cat'
+      preLoaderRoute: typeof CategoriaCatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/editar/$slug': {
+      id: '/editar/$slug'
+      path: '/editar/$slug'
+      fullPath: '/editar/$slug'
+      preLoaderRoute: typeof EditarSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/historico/$slug': {
+      id: '/historico/$slug'
+      path: '/historico/$slug'
+      fullPath: '/historico/$slug'
+      preLoaderRoute: typeof HistoricoSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BuscaRoute: BuscaRoute,
+  EntrarRoute: EntrarRoute,
+  ModeracaoRoute: ModeracaoRoute,
+  NovoRoute: NovoRoute,
+  ArtigoSlugRoute: ArtigoSlugRoute,
+  CategoriaCatRoute: CategoriaCatRoute,
+  EditarSlugRoute: EditarSlugRoute,
+  HistoricoSlugRoute: HistoricoSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

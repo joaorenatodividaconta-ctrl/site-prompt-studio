@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Wiki articles are read in the browser via the publishable Supabase client (public RLS read); writes go through RLS or security-definer RPCs (create_article, review_revision, revert_to_revision) so moderator checks live in the database.
+- Seeded article images are bundled in src/assets and mapped by slug in src/lib/images.ts; user articles use image_url.
+- Article content is lightweight markup: "## " sections, "- "/"1. " lists, **bold**, [[slug|label]] internal links (src/components/wiki/WikiText.tsx).
